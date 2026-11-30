@@ -1,4 +1,5 @@
 #include <stdio.h>
+
 #define ROWS 8
 #define COLS 10
 
@@ -44,6 +45,20 @@ void movePlayer(char dir) {
         printf(">> 벽에 막혀 이동할 수 없습니다!\n");
         return;
     }
+    if (target == '*') {
+        score += 10;
+        printf(">> 보물을 획득했습니다! (+10점)\n");
+    } else if (target == 'M') {
+        hp--;
+        printf(">> 몬스터와 부딪혔습니다! (HP -1)\n");
+        if (hp <= 0) {
+            gameOver = -1;
+            return;
+        }
+    } else if (target == '>') {
+        gameOver = 1;
+        return;
+    }
 
     // 기존 위치 비우고 새 위치로 이동
     map[playerR][playerC] = '.';
@@ -65,6 +80,12 @@ int main() {
         }
 
         movePlayer(input);
+    }
+
+    if (gameOver == 1) {
+        printf("\n축하합니다! 던전을 탈출했습니다! (최종 점수: %d)\n", score);
+    } else if (gameOver == -1) {
+        printf("\n체력이 모두 소진되었습니다. GAME OVER!\n");
     }
 
     return 0;
