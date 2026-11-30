@@ -67,6 +67,31 @@ void movePlayer(char dir) {
     map[playerR][playerC] = '@';
 }
 
+void moveMonster() {
+    if (gameOver != 0) return;
+
+    int nextR = monsterR;
+    int nextC = monsterC;
+
+    // 플레이어와 행/열 차이를 비교해 한 칸씩 접근
+    if (monsterR < playerR) nextR++;
+    else if (monsterR > playerR) nextR--;
+    else if (monsterC < playerC) nextC++;
+    else if (monsterC > playerC) nextC--;
+
+    // 이동할 칸이 빈 길(.)이거나 플레이어(@)일 때만 이동
+    if (map[nextR][nextC] == '.') {
+        map[monsterR][monsterC] = '.';
+        monsterR = nextR;
+        monsterC = nextC;
+        map[monsterR][monsterC] = 'M';
+    } else if (map[nextR][nextC] == '@') {
+        hp--;
+        printf(">> 몬스터가 공격했습니다! (HP -1)\n");
+        if (hp <= 0) gameOver = -1;
+    }
+}
+
 int main() {
     char input;
 
@@ -80,6 +105,7 @@ int main() {
         }
 
         movePlayer(input);
+        moveMonster();
     }
 
     if (gameOver == 1) {
